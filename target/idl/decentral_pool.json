@@ -1,0 +1,3807 @@
+{
+  "address": "k1mukvZJ6T38wPw7Ti7AKko4BQ8GR5PyUNufKFUPWTx",
+  "metadata": {
+    "name": "decentral_pool",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Decentral Pool Program"
+  },
+  "instructions": [
+    {
+      "name": "add_liquidity",
+      "docs": [
+        "Add liquidity to the pool"
+      ],
+      "discriminator": [
+        181,
+        157,
+        89,
+        67,
+        143,
+        182,
+        52,
+        72
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "liquidity_provider",
+          "docs": [
+            "The liquidity provider (must have LiquidityProvider role)"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "liquidity_provider_role_assignment",
+          "docs": [
+            "Required for liquidity provider role validation"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  113,
+                  117,
+                  105,
+                  100,
+                  105,
+                  116,
+                  121,
+                  95,
+                  112,
+                  114,
+                  111,
+                  118,
+                  105,
+                  100,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "liquidity_provider"
+              }
+            ]
+          }
+        },
+        {
+          "name": "liquidity_provider_usdc_ata",
+          "docs": [
+            "The liquidity provider's token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "pool_vault",
+          "docs": [
+            "The pool's vault to receive the liquidity"
+          ],
+          "writable": true
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "The mint of the token being deposited"
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "approve_principal_withdrawal",
+      "docs": [
+        "Approve a principal withdrawal request"
+      ],
+      "discriminator": [
+        33,
+        254,
+        253,
+        167,
+        21,
+        36,
+        107,
+        200
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "nft_mint",
+          "docs": [
+            "The NFT mint for the LP position"
+          ]
+        },
+        {
+          "name": "nft_metadata",
+          "docs": [
+            "The metadata account for the LP position"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  110,
+                  102,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "withdrawal_request",
+          "docs": [
+            "The withdrawal request to be approved"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  105,
+                  110,
+                  99,
+                  105,
+                  112,
+                  97,
+                  108,
+                  95,
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119,
+                  97,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "approver",
+          "docs": [
+            "The approver (must have Approver role)"
+          ],
+          "signer": true
+        },
+        {
+          "name": "approver_role_assignment",
+          "docs": [
+            "Required for approver role validation"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  112,
+                  112,
+                  114,
+                  111,
+                  118,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "approver"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "approve_yield_withdrawal",
+      "docs": [
+        "Approve a yield withdrawal request"
+      ],
+      "discriminator": [
+        82,
+        42,
+        20,
+        143,
+        22,
+        18,
+        235,
+        7
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "nft_mint",
+          "docs": [
+            "The NFT mint for the LP position"
+          ]
+        },
+        {
+          "name": "nft_metadata",
+          "docs": [
+            "The metadata account for the LP position"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  110,
+                  102,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "withdrawal_request",
+          "docs": [
+            "The withdrawal request to be approved"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  121,
+                  105,
+                  101,
+                  108,
+                  100,
+                  95,
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119,
+                  97,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "approver",
+          "docs": [
+            "The approver (must have Approver role)"
+          ],
+          "signer": true
+        },
+        {
+          "name": "approver_role_assignment",
+          "docs": [
+            "Required for approver role validation"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  112,
+                  112,
+                  114,
+                  111,
+                  118,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "approver"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "batch_approve_principal_withdrawals",
+      "docs": [
+        "Batch approve multiple principal withdrawal requests"
+      ],
+      "discriminator": [
+        17,
+        31,
+        215,
+        252,
+        16,
+        253,
+        139,
+        121
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The pool authority that can approve withdrawals"
+          ],
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "nft_mints",
+          "type": {
+            "vec": "pubkey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "batch_approve_yield_withdrawals",
+      "docs": [
+        "Batch approve multiple yield withdrawal requests"
+      ],
+      "discriminator": [
+        100,
+        232,
+        1,
+        172,
+        101,
+        83,
+        187,
+        43
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The pool authority that can approve withdrawals"
+          ],
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "nft_mints",
+          "type": {
+            "vec": "pubkey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "borrow",
+      "docs": [
+        "Borrow funds from the pool"
+      ],
+      "discriminator": [
+        228,
+        253,
+        131,
+        202,
+        207,
+        116,
+        89,
+        18
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "borrower",
+          "docs": [
+            "The borrower (must have Borrower role)"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "borrower_role_assignment",
+          "docs": [
+            "Required for borrower role validation"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  111,
+                  114,
+                  114,
+                  111,
+                  119,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "borrower"
+              }
+            ]
+          }
+        },
+        {
+          "name": "borrower_usdc_ata",
+          "docs": [
+            "The borrower's token account to receive the borrowed funds"
+          ],
+          "writable": true
+        },
+        {
+          "name": "pool_vault",
+          "docs": [
+            "The pool's vault to send the borrowed funds from"
+          ],
+          "writable": true
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "The mint of the token being borrowed"
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "burn_nft",
+      "docs": [
+        "Burn an NFT that represents a fully redeemed LP position"
+      ],
+      "discriminator": [
+        119,
+        13,
+        183,
+        17,
+        194,
+        243,
+        38,
+        31
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "nft_mint",
+          "docs": [
+            "The NFT mint to burn"
+          ],
+          "writable": true
+        },
+        {
+          "name": "nft_metadata",
+          "docs": [
+            "The LP NFT metadata account"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  110,
+                  102,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "nft_ata",
+          "docs": [
+            "The token account holding the NFT"
+          ],
+          "writable": true
+        },
+        {
+          "name": "metadata_account",
+          "docs": [
+            "The metadata account for the NFT"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "metadata_program"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "metadata_program"
+            }
+          }
+        },
+        {
+          "name": "owner",
+          "docs": [
+            "The owner of the NFT (can be the owner or admin with NftBurner role)"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "nft_burner_role_assignment",
+          "docs": [
+            "Optional: NftBurner role assignment if admin is burning (not required if owner is burning)"
+          ],
+          "optional": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "metadata_program",
+          "address": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "deposit",
+      "docs": [
+        "Deposit funds into the pool and receive an LP NFT"
+      ],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "nft_mint",
+          "docs": [
+            "The NFT mint for the LP position (must be a new keypair)"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "nft_metadata",
+          "docs": [
+            "The metadata account for the LP position"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  110,
+                  102,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "liquidity_provider_token_ata",
+          "docs": [
+            "The user's token account to receive the NFT"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "liquidity_provider"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "liquidity_provider_usdc_ata",
+          "docs": [
+            "The user's token account to send the deposit from"
+          ],
+          "writable": true
+        },
+        {
+          "name": "pool_vault",
+          "docs": [
+            "The pool's vault to receive the deposit"
+          ],
+          "writable": true
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "The mint of the token being deposited"
+          ]
+        },
+        {
+          "name": "liquidity_provider",
+          "docs": [
+            "The user making the deposit"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        },
+        {
+          "name": "metadata",
+          "writable": true
+        },
+        {
+          "name": "master_edition",
+          "writable": true
+        },
+        {
+          "name": "metadata_program",
+          "address": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "execute_principal_withdrawal",
+      "docs": [
+        "Execute an approved principal withdrawal request"
+      ],
+      "discriminator": [
+        202,
+        147,
+        32,
+        116,
+        73,
+        243,
+        116,
+        250
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "nft_mint",
+          "docs": [
+            "The NFT mint for the LP position"
+          ]
+        },
+        {
+          "name": "nft_metadata",
+          "docs": [
+            "The metadata account for the LP position"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  110,
+                  102,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "withdrawal_request",
+          "docs": [
+            "The withdrawal request to be executed"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  105,
+                  110,
+                  99,
+                  105,
+                  112,
+                  97,
+                  108,
+                  95,
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119,
+                  97,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "liquidity_provider_usdc_ata",
+          "docs": [
+            "The user's token account to receive the withdrawal"
+          ],
+          "writable": true
+        },
+        {
+          "name": "pool_vault",
+          "docs": [
+            "The pool's vault to send the withdrawal from"
+          ],
+          "writable": true
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "The mint of the token being withdrawn"
+          ]
+        },
+        {
+          "name": "liquidity_provider",
+          "docs": [
+            "The user executing the withdrawal"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "execute_yield_withdrawal",
+      "docs": [
+        "Execute an approved yield withdrawal request"
+      ],
+      "discriminator": [
+        48,
+        2,
+        238,
+        194,
+        84,
+        218,
+        161,
+        87
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "nft_mint",
+          "docs": [
+            "The NFT mint for the LP position"
+          ]
+        },
+        {
+          "name": "nft_metadata",
+          "docs": [
+            "The metadata account for the LP position"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  110,
+                  102,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "withdrawal_request",
+          "docs": [
+            "The withdrawal request to be executed"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  121,
+                  105,
+                  101,
+                  108,
+                  100,
+                  95,
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119,
+                  97,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "liquidity_provider_usdc_ata",
+          "docs": [
+            "The user's token account to receive the withdrawal"
+          ],
+          "writable": true
+        },
+        {
+          "name": "pool_vault",
+          "docs": [
+            "The pool's vault to send the withdrawal from"
+          ],
+          "writable": true
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "The mint of the token being withdrawn"
+          ]
+        },
+        {
+          "name": "user",
+          "docs": [
+            "The user executing the withdrawal"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "get_lp_position_info",
+      "discriminator": [
+        10,
+        64,
+        29,
+        237,
+        64,
+        92,
+        83,
+        4
+      ],
+      "accounts": [
+        {
+          "name": "nft_metadata",
+          "docs": [
+            "The LP NFT metadata account to query"
+          ]
+        },
+        {
+          "name": "metadata_account",
+          "docs": [
+            "The metadata account for the LP position"
+          ]
+        }
+      ],
+      "args": [],
+      "returns": {
+        "defined": {
+          "name": "LpPositionInfo"
+        }
+      }
+    },
+    {
+      "name": "get_pool_count",
+      "docs": [
+        "Get the number of pools in the registry"
+      ],
+      "discriminator": [
+        93,
+        237,
+        68,
+        34,
+        54,
+        41,
+        95,
+        0
+      ],
+      "accounts": [
+        {
+          "name": "pool_registry"
+        }
+      ],
+      "args": [],
+      "returns": "u64"
+    },
+    {
+      "name": "get_pool_token",
+      "docs": [
+        "Get the pool token address"
+      ],
+      "discriminator": [
+        171,
+        121,
+        249,
+        57,
+        228,
+        63,
+        217,
+        197
+      ],
+      "accounts": [
+        {
+          "name": "pool_registry"
+        }
+      ],
+      "args": [
+        {
+          "name": "pool_index",
+          "type": "u64"
+        }
+      ],
+      "returns": "pubkey"
+    },
+    {
+      "name": "get_pools",
+      "docs": [
+        "Get all pools in the registry"
+      ],
+      "discriminator": [
+        180,
+        74,
+        52,
+        191,
+        198,
+        212,
+        38,
+        60
+      ],
+      "accounts": [
+        {
+          "name": "pool_registry"
+        }
+      ],
+      "args": [],
+      "returns": {
+        "vec": "pubkey"
+      }
+    },
+    {
+      "name": "grant_role",
+      "docs": [
+        "Grant a role to an address (multiple addresses can have the same role)"
+      ],
+      "discriminator": [
+        218,
+        234,
+        128,
+        15,
+        82,
+        33,
+        236,
+        253
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "role_assignment",
+          "docs": [
+            "The role assignment account to create"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "arg",
+                "path": "role"
+              },
+              {
+                "kind": "arg",
+                "path": "assignee"
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The admin granting the role (must have Admin role)"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "admin_role_assignment",
+          "docs": [
+            "Required for admin role validation"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  100,
+                  109,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "role",
+          "type": {
+            "defined": {
+              "name": "Role"
+            }
+          }
+        },
+        {
+          "name": "assignee",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "initialize_pool",
+      "docs": [
+        "Initialize a new pool"
+      ],
+      "discriminator": [
+        95,
+        180,
+        10,
+        172,
+        84,
+        174,
+        232,
+        40
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "usdc_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "usdc_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "fixed_apy_basis_points",
+          "type": "u128"
+        },
+        {
+          "name": "payment_frequency_days",
+          "type": "u64"
+        },
+        {
+          "name": "minimum_investment_period_days",
+          "type": "u64"
+        },
+        {
+          "name": "principal_withdrawal_delay_hours",
+          "type": "u64"
+        },
+        {
+          "name": "minimum_investment_amount",
+          "type": "u64"
+        },
+        {
+          "name": "maximum_investment_amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initialize_pool_registry",
+      "docs": [
+        "Initialize the pool registry"
+      ],
+      "discriminator": [
+        109,
+        119,
+        17,
+        241,
+        165,
+        19,
+        176,
+        175
+      ],
+      "accounts": [
+        {
+          "name": "pool_registry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "initial_pool_creator_role",
+          "docs": [
+            "The initial admin role assignment account to create"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool_registry"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  99,
+                  114,
+                  101,
+                  97,
+                  116,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "pool_token_mint"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_roles",
+      "docs": [
+        "Initialize roles configuration for a pool"
+      ],
+      "discriminator": [
+        164,
+        43,
+        91,
+        219,
+        220,
+        247,
+        50,
+        96
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "admin_role_assignment",
+          "docs": [
+            "The admin role assignment account to create"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  100,
+                  109,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The authority that will become the initial admin"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "pause",
+      "docs": [
+        "Pause the pool"
+      ],
+      "discriminator": [
+        211,
+        22,
+        221,
+        251,
+        74,
+        121,
+        193,
+        47
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The admin (must have Admin role)"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "admin_role_assignment",
+          "docs": [
+            "Required for admin role validation"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  100,
+                  109,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "pending_rewards",
+      "docs": [
+        "Get pending rewards"
+      ],
+      "discriminator": [
+        114,
+        17,
+        202,
+        20,
+        98,
+        103,
+        131,
+        55
+      ],
+      "accounts": [
+        {
+          "name": "pool"
+        },
+        {
+          "name": "nft_metadata"
+        }
+      ],
+      "args": [],
+      "returns": "u64"
+    },
+    {
+      "name": "register_pool",
+      "docs": [
+        "Register a pool with the token collection"
+      ],
+      "discriminator": [
+        85,
+        229,
+        114,
+        47,
+        75,
+        145,
+        166,
+        100
+      ],
+      "accounts": [
+        {
+          "name": "pool_registry",
+          "writable": true
+        },
+        {
+          "name": "pool",
+          "docs": [
+            "The pool to register"
+          ]
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The admin registering the pool (must have PoolCreator role)"
+          ],
+          "signer": true
+        },
+        {
+          "name": "pool_creator_role_assignment",
+          "docs": [
+            "Required for PoolCreator role validation"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool_registry"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  99,
+                  114,
+                  101,
+                  97,
+                  116,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "repay",
+      "docs": [
+        "Repay borrowed funds to the pool"
+      ],
+      "discriminator": [
+        234,
+        103,
+        67,
+        82,
+        208,
+        234,
+        219,
+        166
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "liquidity_provider_usdc_ata",
+          "docs": [
+            "The user's token account containing the repayment amount"
+          ],
+          "writable": true
+        },
+        {
+          "name": "pool_vault",
+          "docs": [
+            "The pool's vault to receive the repayment"
+          ],
+          "writable": true
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "The mint of the token being repaid"
+          ]
+        },
+        {
+          "name": "liquidity_provider",
+          "docs": [
+            "The user making the repayment"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "request_principal_withdrawal",
+      "docs": [
+        "Request to withdraw principal from the pool"
+      ],
+      "discriminator": [
+        50,
+        197,
+        235,
+        172,
+        152,
+        174,
+        162,
+        67
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "nft_mint",
+          "docs": [
+            "The NFT mint for the LP position"
+          ]
+        },
+        {
+          "name": "nft_metadata",
+          "docs": [
+            "The metadata account for the LP position"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  110,
+                  102,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "withdrawal_request",
+          "docs": [
+            "The withdrawal request account to be created"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  105,
+                  110,
+                  99,
+                  105,
+                  112,
+                  97,
+                  108,
+                  95,
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119,
+                  97,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "liquidity_provider",
+          "docs": [
+            "The user requesting the withdrawal"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "request_yield_withdrawal",
+      "docs": [
+        "Request to withdraw yield from the pool"
+      ],
+      "discriminator": [
+        27,
+        250,
+        132,
+        53,
+        80,
+        214,
+        209,
+        110
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "nft_mint",
+          "docs": [
+            "The NFT mint for the LP position"
+          ]
+        },
+        {
+          "name": "nft_metadata",
+          "docs": [
+            "The metadata account for the LP position"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  110,
+                  102,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "withdrawal_request",
+          "docs": [
+            "The withdrawal request account to be created"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  121,
+                  105,
+                  101,
+                  108,
+                  100,
+                  95,
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119,
+                  97,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "liquidity_provider",
+          "docs": [
+            "The user requesting the withdrawal"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "revoke_role",
+      "docs": [
+        "Revoke a role from an address"
+      ],
+      "discriminator": [
+        179,
+        232,
+        2,
+        180,
+        48,
+        227,
+        82,
+        7
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "role_assignment",
+          "docs": [
+            "The role assignment account to close"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "arg",
+                "path": "role"
+              },
+              {
+                "kind": "arg",
+                "path": "assignee"
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The admin revoking the role (must have Admin role)"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "admin_role_assignment",
+          "docs": [
+            "Required for admin role validation"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  100,
+                  109,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "role",
+          "type": {
+            "defined": {
+              "name": "Role"
+            }
+          }
+        },
+        {
+          "name": "assignee",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "set_investment_limits",
+      "docs": [
+        "Set investment limits"
+      ],
+      "discriminator": [
+        252,
+        158,
+        221,
+        247,
+        42,
+        176,
+        99,
+        218
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "pool"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "min_investment",
+          "type": "u64"
+        },
+        {
+          "name": "max_investment",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "set_pool_implementation",
+      "docs": [
+        "Set the pool implementation program ID for factory operations"
+      ],
+      "discriminator": [
+        132,
+        30,
+        211,
+        231,
+        41,
+        125,
+        75,
+        144
+      ],
+      "accounts": [
+        {
+          "name": "pool_registry",
+          "docs": [
+            "The pool registry that stores factory configuration"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The admin authority that can update the pool implementation"
+          ],
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "new_implementation",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "set_pool_token",
+      "docs": [
+        "Set the pool token collection address for LP NFTs"
+      ],
+      "discriminator": [
+        78,
+        48,
+        245,
+        13,
+        61,
+        179,
+        191,
+        52
+      ],
+      "accounts": [
+        {
+          "name": "pool_registry",
+          "docs": [
+            "The pool registry that stores factory configuration"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The admin authority that can update the pool token"
+          ],
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "new_pool_token",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "shutdown",
+      "docs": [
+        "Shutdown the pool"
+      ],
+      "discriminator": [
+        146,
+        204,
+        241,
+        213,
+        86,
+        21,
+        253,
+        211
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The admin (must have Admin role)"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "admin_role_assignment",
+          "docs": [
+            "Required for admin role validation"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  100,
+                  109,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "unpause",
+      "docs": [
+        "Unpause the pool"
+      ],
+      "discriminator": [
+        169,
+        144,
+        4,
+        38,
+        10,
+        141,
+        188,
+        255
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The admin (must have Admin role)"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "admin_role_assignment",
+          "docs": [
+            "Required for admin role validation"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  97,
+                  115,
+                  115,
+                  105,
+                  103,
+                  110,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  100,
+                  109,
+                  105,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "unregister_pool",
+      "docs": [
+        "Unregister a pool from the token collection"
+      ],
+      "discriminator": [
+        10,
+        168,
+        80,
+        155,
+        162,
+        107,
+        90,
+        120
+      ],
+      "accounts": [
+        {
+          "name": "pool_registry",
+          "writable": true
+        },
+        {
+          "name": "pool",
+          "docs": [
+            "The pool to unregister"
+          ]
+        },
+        {
+          "name": "admin",
+          "docs": [
+            "The admin unregistering the pool (must be the pool registry authority)"
+          ],
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "update_reward_accrual",
+      "docs": [
+        "Update reward accrual"
+      ],
+      "discriminator": [
+        42,
+        171,
+        62,
+        105,
+        181,
+        163,
+        184,
+        159
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true
+        }
+      ],
+      "args": [],
+      "returns": "u64"
+    }
+  ],
+  "accounts": [
+    {
+      "name": "DecentralPool",
+      "discriminator": [
+        114,
+        176,
+        195,
+        231,
+        128,
+        189,
+        31,
+        24
+      ]
+    },
+    {
+      "name": "PoolRegistry",
+      "discriminator": [
+        113,
+        149,
+        124,
+        60,
+        130,
+        240,
+        64,
+        157
+      ]
+    },
+    {
+      "name": "PoolTokenMetadata",
+      "discriminator": [
+        5,
+        34,
+        196,
+        48,
+        155,
+        113,
+        83,
+        117
+      ]
+    },
+    {
+      "name": "PrincipalWithdrawalRequest",
+      "discriminator": [
+        19,
+        39,
+        55,
+        16,
+        166,
+        197,
+        103,
+        201
+      ]
+    },
+    {
+      "name": "RoleAssignment",
+      "discriminator": [
+        205,
+        130,
+        191,
+        231,
+        211,
+        225,
+        155,
+        246
+      ]
+    },
+    {
+      "name": "YieldWithdrawalRequest",
+      "discriminator": [
+        242,
+        0,
+        127,
+        182,
+        149,
+        252,
+        169,
+        16
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "InvestmentLimitsSetEvent",
+      "discriminator": [
+        101,
+        250,
+        91,
+        236,
+        178,
+        80,
+        75,
+        159
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "PoolPaused",
+      "msg": "Pool is paused"
+    },
+    {
+      "code": 6001,
+      "name": "PoolNotPaused",
+      "msg": "Pool is not paused"
+    },
+    {
+      "code": 6002,
+      "name": "PoolAlreadyPaused",
+      "msg": "Pool is already paused"
+    },
+    {
+      "code": 6003,
+      "name": "PoolShutdown",
+      "msg": "Pool is shut down"
+    },
+    {
+      "code": 6004,
+      "name": "PoolAlreadyShutdown",
+      "msg": "Pool is already shut down"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidAmount",
+      "msg": "Invalid amount"
+    },
+    {
+      "code": 6006,
+      "name": "PositionFullyRedeemed",
+      "msg": "Position is fully redeemed"
+    },
+    {
+      "code": 6007,
+      "name": "BelowMinimumInvestmentPeriod",
+      "msg": "Below minimum investment period"
+    },
+    {
+      "code": 6008,
+      "name": "AmountExceedsMaximum",
+      "msg": "Amount exceeds maximum"
+    },
+    {
+      "code": 6009,
+      "name": "AmountBelowMinimum",
+      "msg": "Amount below minimum"
+    },
+    {
+      "code": 6010,
+      "name": "InsufficientLiquidity",
+      "msg": "Insufficient liquidity"
+    },
+    {
+      "code": 6011,
+      "name": "WithdrawalNotApproved",
+      "msg": "Withdrawal not approved"
+    },
+    {
+      "code": 6012,
+      "name": "WithdrawalAlreadyExecuted",
+      "msg": "Withdrawal already executed"
+    },
+    {
+      "code": 6013,
+      "name": "WithdrawalAlreadyApproved",
+      "msg": "Withdrawal already approved"
+    },
+    {
+      "code": 6014,
+      "name": "NoRewardsToWithdraw",
+      "msg": "No rewards to withdraw"
+    },
+    {
+      "code": 6015,
+      "name": "PaymentFrequencyNotMet",
+      "msg": "Payment frequency not met"
+    },
+    {
+      "code": 6016,
+      "name": "InvalidRole",
+      "msg": "Invalid role"
+    },
+    {
+      "code": 6017,
+      "name": "Unauthorized",
+      "msg": "Unauthorized"
+    },
+    {
+      "code": 6018,
+      "name": "ArithmeticOverflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidPool",
+      "msg": "Invalid pool"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidTokenAccount",
+      "msg": "Invalid token account"
+    },
+    {
+      "code": 6021,
+      "name": "TokenBelongsToAnotherPool",
+      "msg": "Token belongs to another pool"
+    },
+    {
+      "code": 6022,
+      "name": "InvalidInvestmentAmount",
+      "msg": "Invalid investment amount"
+    },
+    {
+      "code": 6023,
+      "name": "PositionNotFullyRedeemed",
+      "msg": "Position is not fully redeemed"
+    },
+    {
+      "code": 6024,
+      "name": "BatchSizeExceeded",
+      "msg": "Batch size exceeded maximum allowed"
+    },
+    {
+      "code": 6025,
+      "name": "EmptyBatch",
+      "msg": "Empty batch not allowed"
+    },
+    {
+      "code": 6026,
+      "name": "InvalidRemainingAccountsCount",
+      "msg": "Invalid remaining accounts count"
+    },
+    {
+      "code": 6027,
+      "name": "AccountBorrowFailed",
+      "msg": "Account borrow failed"
+    },
+    {
+      "code": 6028,
+      "name": "AccountDeserializationFailed",
+      "msg": "Account deserialization failed"
+    },
+    {
+      "code": 6029,
+      "name": "AccountSerializationFailed",
+      "msg": "Account serialization failed"
+    },
+    {
+      "code": 6030,
+      "name": "InvalidAccountOwner",
+      "msg": "Invalid account owner"
+    },
+    {
+      "code": 6031,
+      "name": "InvalidNftMint",
+      "msg": "Invalid NFT mint"
+    },
+    {
+      "code": 6032,
+      "name": "InvalidMetadataUri",
+      "msg": "Invalid metadata URI"
+    },
+    {
+      "code": 6033,
+      "name": "MinimumInvestmentPeriodNotMet",
+      "msg": "Payment frequency period not met"
+    },
+    {
+      "code": 6034,
+      "name": "InvalidWithdrawalRequest",
+      "msg": "Invalid withdrawal request"
+    },
+    {
+      "code": 6035,
+      "name": "WithdrawalRequestNotApproved",
+      "msg": "Withdrawal request not approved"
+    }
+  ],
+  "types": [
+    {
+      "name": "DecentralPool",
+      "docs": [
+        "Represents an investment pool"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "factory",
+            "docs": [
+              "The factory that created this pool (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "docs": [
+              "The authority that can manage the pool (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "stablecoin_mint",
+            "docs": [
+              "The mint of the stablecoin used in this pool (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "stablecoin_decimals",
+            "docs": [
+              "The decimals of the stablecoin (1 byte)"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "stablecoin_vault",
+            "docs": [
+              "The token account holding the pool's stablecoin reserves (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "fixed_apy_basis_points",
+            "docs": [
+              "The fixed APY in basis points (e.g., 1800 for 18%) (16 bytes)"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "fixed_apy_wad",
+            "docs": [
+              "The fixed APY scaled by WAD (1e18) (16 bytes)"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "fixed_daily_rate_wad",
+            "docs": [
+              "The daily interest rate scaled by WAD (16 bytes)"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "payment_frequency_seconds",
+            "docs": [
+              "Payment frequency in seconds (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "minimum_investment_period_seconds",
+            "docs": [
+              "Minimum investment period in seconds (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "principal_withdrawal_delay_seconds",
+            "docs": [
+              "Principal withdrawal delay in seconds (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "minimum_investment_amount",
+            "docs": [
+              "Minimum investment amount in stablecoin base units (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "maximum_investment_amount",
+            "docs": [
+              "Maximum investment amount in stablecoin base units (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_principal_shares",
+            "docs": [
+              "Total principal shares currently in the pool (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "cumulative_reward_per_share",
+            "docs": [
+              "Cumulative reward per share (scaled by REWARD_PRECISION) (16 bytes)"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "last_update_time",
+            "docs": [
+              "Last update timestamp for reward calculations (8 bytes)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "is_paused",
+            "docs": [
+              "Whether the pool is paused (1 byte)"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "is_shutdown",
+            "docs": [
+              "Whether the pool is shutdown (1 byte)"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "total_deposits",
+            "docs": [
+              "The total amount of stablecoins deposited in the pool (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_positions",
+            "docs": [
+              "The total number of LP positions created (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "collection",
+            "docs": [
+              "The NFT collection address for LP positions (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "collection_authority",
+            "docs": [
+              "The NFT collection authority (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "Bump seed for PDA derivation (1 byte)"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvestmentLimitsSetEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "minimum_investment_amount",
+            "type": "u64"
+          },
+          {
+            "name": "maximum_investment_amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LpPositionInfo",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_account",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "principal_amount",
+            "type": "u64"
+          },
+          {
+            "name": "principal_redeemed",
+            "type": "u64"
+          },
+          {
+            "name": "reward_debt",
+            "type": "u64"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "last_yield_payout_time",
+            "type": "i64"
+          },
+          {
+            "name": "position_number",
+            "type": "u64"
+          },
+          {
+            "name": "metadata_uri",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolRegistry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "pools",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "pool_token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "pool_token_collection",
+            "type": "pubkey"
+          },
+          {
+            "name": "pool_implementation",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolTokenMetadata",
+      "docs": [
+        "Represents the metadata for an LP NFT"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "docs": [
+              "The pool this NFT belongs to (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "docs": [
+              "The mint of the NFT (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "metadata",
+            "docs": [
+              "The metadata PDA for this NFT (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "master_edition",
+            "docs": [
+              "The master edition PDA for this NFT (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "token_account",
+            "docs": [
+              "The token account holding the NFT (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "docs": [
+              "The owner of the NFT (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "principal_amount",
+            "docs": [
+              "Initial principal amount deposited (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "principal_redeemed",
+            "docs": [
+              "Principal amount already withdrawn (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "reward_debt",
+            "docs": [
+              "Accumulated rewards already accounted for (scaled by REWARD_PRECISION) (16 bytes)"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "created_at",
+            "docs": [
+              "Timestamp when the position was created (8 bytes)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "last_yield_payout_time",
+            "docs": [
+              "Timestamp of last yield payout (8 bytes)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "Bump seed for PDA derivation (1 byte)"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PrincipalWithdrawalRequest",
+      "docs": [
+        "Request for withdrawing principal from a pool"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "docs": [
+              "The pool this request belongs to (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "nft_mint",
+            "docs": [
+              "The NFT mint for the LP position (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "docs": [
+              "The owner of the LP position (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "docs": [
+              "The amount of principal to withdraw (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "created_at",
+            "docs": [
+              "The timestamp when this request was created (8 bytes)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "is_approved",
+            "docs": [
+              "Whether this request has been approved (1 byte)"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "is_executed",
+            "docs": [
+              "Whether this request has been executed (1 byte)"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "Bump seed for PDA derivation (1 byte)"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Role",
+      "docs": [
+        "Represents the roles in the protocol"
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Admin"
+          },
+          {
+            "name": "Approver"
+          },
+          {
+            "name": "LiquidityProvider"
+          },
+          {
+            "name": "Borrower"
+          },
+          {
+            "name": "Upgrader"
+          },
+          {
+            "name": "PoolCreator"
+          },
+          {
+            "name": "PoolOperator"
+          },
+          {
+            "name": "NftBurner"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoleAssignment",
+      "docs": [
+        "Individual role assignment account - allows multiple addresses per role"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "docs": [
+              "The pool this role assignment belongs to (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "role",
+            "docs": [
+              "The role being assigned (1 byte + padding)"
+            ],
+            "type": {
+              "defined": {
+                "name": "Role"
+              }
+            }
+          },
+          {
+            "name": "assignee",
+            "docs": [
+              "The address that has this role (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "assigned_at",
+            "docs": [
+              "When this role was assigned (8 bytes)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "assigned_by",
+            "docs": [
+              "Who assigned this role (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "Bump seed for PDA derivation (1 byte)"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "YieldWithdrawalRequest",
+      "docs": [
+        "Request for withdrawing yield from a pool"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "docs": [
+              "The pool this request belongs to (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "nft_mint",
+            "docs": [
+              "The NFT mint for the LP position (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "docs": [
+              "The owner of the LP position (32 bytes)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "docs": [
+              "The amount of yield to withdraw (8 bytes)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "created_at",
+            "docs": [
+              "The timestamp when this request was created (8 bytes)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "is_approved",
+            "docs": [
+              "Whether this request has been approved (1 byte)"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "is_executed",
+            "docs": [
+              "Whether this request has been executed (1 byte)"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "Bump seed for PDA derivation (1 byte)"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
